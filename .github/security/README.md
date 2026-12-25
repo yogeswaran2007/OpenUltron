@@ -1,4 +1,5 @@
 Dependency security checks
+
 Core CI calls security-sast.yml before lint. Lint runs even when the security job fails or is cancelled, and explicitly rejects every result except success. This keeps a failed audit from becoming a skipped lint check. Repository rules should require the lint status before merging.
 
 The Python check queries OSV for every PyPI package/version in uv.lock, including optional extras and platform-specific resolutions. No packages are installed for this audit. Network errors, incomplete responses, unrecognized package sources, and partial advisory pages fail the check.
